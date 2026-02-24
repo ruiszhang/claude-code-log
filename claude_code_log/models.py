@@ -589,6 +589,9 @@ class AssistantTextMessage(MessageContent):
     # Token usage string (formatted from UsageInfo when available)
     token_usage: Optional[str] = None
 
+    # Model identifier (e.g., "claude-3-opus-20250219")
+    model: Optional[str] = None
+
     @property
     def message_type(self) -> str:
         return "assistant"
@@ -614,6 +617,9 @@ class ThinkingMessage(MessageContent):
 
     # Token usage string (formatted from UsageInfo when available)
     token_usage: Optional[str] = None
+
+    # Model identifier (e.g., "claude-3-opus-20250219")
+    model: Optional[str] = None
 
     @property
     def message_type(self) -> str:

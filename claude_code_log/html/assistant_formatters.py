@@ -54,6 +54,10 @@ def format_assistant_text_content(
     """
     formatter = image_formatter or format_image_content
     parts: list[str] = []
+
+    # Display model information if available
+    if content.model:
+        parts.append(f'<div class="model-info">Model: {escape_html(content.model)}</div>')
     for item in content.items:
         if isinstance(item, ImageContent):
             parts.append(formatter(item))
@@ -84,12 +88,22 @@ def format_thinking_content(
     Returns:
         HTML string with markdown-rendered, optionally collapsible thinking content
     """
-    return render_markdown_collapsible(
-        content.thinking,
-        "thinking-content",
-        line_threshold=line_threshold,
-        preview_line_count=preview_line_count,
+    parts: list[str] = []
+
+    # Display model information if available
+    if content.model:
+        parts.append(f'<div class="model-info">Model: {escape_html(content.model)}</div>')
+
+    parts.append(
+        render_markdown_collapsible(
+            content.thinking,
+            "thinking-content",
+            line_threshold=line_threshold,
+            preview_line_count=preview_line_count,
+        )
     )
+
+    return "\n".join(parts)
 
 
 def format_image_content(image: ImageContent) -> str:

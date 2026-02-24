@@ -1826,7 +1826,7 @@ def _render_messages(
                     chunk_usage = usage_to_show if not usage_used else None
                     usage_used = True
                     content_model = create_assistant_message(
-                        chunk_meta, chunk, chunk_usage
+                        chunk_meta, chunk, chunk_usage, assistant_message.model
                     )
 
                 # Convert to UserSteeringMessage for queue-operation 'remove' messages
@@ -1872,7 +1872,7 @@ def _render_messages(
                     chunk_usage = usage_to_show if not usage_used else None
                     usage_used = True
                     content = create_thinking_message(
-                        chunk_meta, tool_item, chunk_usage
+                        chunk_meta, tool_item, chunk_usage, assistant_message.model
                     )
                     tool_result = ToolItemResult(
                         message_type=content.message_type,

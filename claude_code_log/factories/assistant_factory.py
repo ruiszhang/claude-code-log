@@ -52,6 +52,7 @@ def create_assistant_message(
     meta: MessageMeta,
     items: list[ContentItem],
     usage: Optional[UsageInfo] = None,
+    model: Optional[str] = None,
 ) -> Optional[AssistantTextMessage]:
     """Create AssistantTextMessage from content items.
 
@@ -61,6 +62,7 @@ def create_assistant_message(
         meta: Message metadata.
         items: List of text/image content items (no tool_use, tool_result, thinking).
         usage: Optional token usage info to format and attach.
+        model: Optional model identifier (e.g., "claude-3-opus-20250219").
 
     Returns:
         AssistantTextMessage if items is non-empty, None otherwise.
@@ -72,6 +74,7 @@ def create_assistant_message(
             meta,
             items=items,  # type: ignore[arg-type]
             token_usage=format_token_usage(usage) if usage else None,
+            model=model,
         )
     return None
 
@@ -80,6 +83,7 @@ def create_thinking_message(
     meta: MessageMeta,
     thinking: ThinkingContent,
     usage: Optional[UsageInfo] = None,
+    model: Optional[str] = None,
 ) -> ThinkingMessage:
     """Create ThinkingMessage from ThinkingContent.
 
@@ -87,6 +91,7 @@ def create_thinking_message(
         meta: Message metadata.
         thinking: ThinkingContent with thinking text and optional signature.
         usage: Optional token usage info to format and attach.
+        model: Optional model identifier (e.g., "claude-3-opus-20250219").
 
     Returns:
         ThinkingMessage containing the thinking text and optional signature.
@@ -96,4 +101,5 @@ def create_thinking_message(
         thinking=thinking.thinking.strip(),
         signature=thinking.signature,
         token_usage=format_token_usage(usage) if usage else None,
+        model=model,
     )
